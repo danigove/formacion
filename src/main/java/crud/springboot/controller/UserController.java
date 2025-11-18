@@ -12,52 +12,47 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import crud.springboot.model.Employee;
-import crud.springboot.service.EmployeeService;
+import crud.springboot.model.User;
+import crud.springboot.service.UserService;
 
 @Controller
-public class EmployeeController {
+public class UserController {
 
 	@Autowired
-	private EmployeeService employeeService;
+	private UserService userService;
 	
-	// display list of employees
 	@GetMapping("/")
 	public String viewHomePage(Model model) {
-		return findPaginated(1, "firstName", "asc", model);		
+		return findPaginated(1, "userName", "asc", model);		
 	}
 	
-	@GetMapping("/showNewEmployeeForm")
-	public String showNewEmployeeForm(Model model) {
+	@GetMapping("/showNewUserForm")
+	public String showNewUserForm(Model model) {
 		// create model attribute to bind form data
-		Employee employee = new Employee();
-		model.addAttribute("employee", employee);
-		return "new_employee";
+		User user = new User();
+		model.addAttribute("user", user);
+		return "new_user";
 	}
 	
-	@PostMapping("/saveEmployee")
-	public String saveEmployee(@ModelAttribute("employee") Employee employee) {
-		// save employee to database
-		employeeService.saveEmployee(employee);
+	@PostMapping("/saveUser")
+	public String saveUser(@ModelAttribute("user") User user) {
+		userService.saveUser(user);
 		return "redirect:/";
 	}
 	
 	@GetMapping("/showFormForUpdate/{id}")
 	public String showFormForUpdate(@PathVariable ( value = "id") long id, Model model) {
 		
-		// get employee from the service
-		Employee employee = employeeService.getEmployeeById(id);
+		User user = userService.getUserById(id);
 		
-		// set employee as a model attribute to pre-populate the form
-		model.addAttribute("employee", employee);
-		return "update_employee";
+		model.addAttribute("user", user);
+		return "update_user";
 	}
 	
-	@GetMapping("/deleteEmployee/{id}")
-	public String deleteEmployee(@PathVariable (value = "id") long id) {
+	@GetMapping("/deleteUser/{id}")
+	public String deleteUser(@PathVariable (value = "id") long id) {
 		
-		// call delete employee method 
-		this.employeeService.deleteEmployeeById(id);
+		this.userService.deleteUserById(id);
 		return "redirect:/";
 	}
 	
@@ -69,8 +64,8 @@ public class EmployeeController {
 			Model model) {
 		int pageSize = 5;
 		
-		Page<Employee> page = employeeService.findPaginated(pageNo, pageSize, sortField, sortDir);
-		List<Employee> listEmployees = page.getContent();
+		Page<User> page = userService.findPaginated(pageNo, pageSize, sortField, sortDir);
+		List<User> listUsers = page.getContent();
 		
 		model.addAttribute("currentPage", pageNo);
 		model.addAttribute("totalPages", page.getTotalPages());
@@ -80,7 +75,7 @@ public class EmployeeController {
 		model.addAttribute("sortDir", sortDir);
 		model.addAttribute("reverseSortDir", sortDir.equals("asc") ? "desc" : "asc");
 		
-		model.addAttribute("listEmployees", listEmployees);
+		model.addAttribute("listUsers", listUsers);
 		return "index";
 	}
 }

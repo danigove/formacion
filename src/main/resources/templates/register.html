@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Registro</title>
+  <style>
+    body { font-family:sans-serif; background:#f7f7f7; display:flex; justify-content:center; align-items:center; height:100vh; }
+    form { background:white; padding:20px; border-radius:8px; width:300px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    input { width:100%; margin:6px 0; padding:8px; }
+    button { width:100%; padding:10px; background:#007bff; color:white; border:none; border-radius:6px; }
+    .msg { color:red; font-size:0.9em; }
+  </style>
+</head>
+<body>
+  <form action="register" method="post">
+    <h2>Crear cuenta</h2>
+    <div class="msg" id="msg"></div>
+    <label>Usuario:</label>
+    <input type="text" name="username" required>
+    <label>Contraseña:</label>
+    <input type="password" name="password" required>
+    <button type="submit">Registrar</button>
+    <p style="text-align:center;margin-top:10px;">¿Ya tienes cuenta? <a href="login.html">Entrar</a></p>
+  </form>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get("error") === "userexists")
+      document.getElementById("msg").textContent = "El usuario ya existe.";
+  </script>
+</body>
+</html>
