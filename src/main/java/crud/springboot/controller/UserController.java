@@ -12,38 +12,38 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import crud.springboot.model.User;
-import crud.springboot.service.UserService;
+import crud.springboot.model.Usuario;
+import crud.springboot.service.UsuarioService;
 
 @Controller
 public class UserController {
 
 	@Autowired
-	private UserService userService;
+	private UsuarioService userService;
 	
 	@GetMapping("/")
 	public String viewHomePage(Model model) {
-		return findPaginated(1, "userName", "asc", model);		
+		return findPaginated(1, "username", "asc", model);		
 	}
 	
 	@GetMapping("/showNewUserForm")
 	public String showNewUserForm(Model model) {
 		// create model attribute to bind form data
-		User user = new User();
+		Usuario user = new Usuario();
 		model.addAttribute("user", user);
 		return "new_user";
 	}
 	
 	@PostMapping("/saveUser")
-	public String saveUser(@ModelAttribute("user") User user) {
-		userService.saveUser(user);
+	public String saveUser(@ModelAttribute("user") Usuario user) {
+		userService.registrarUsuario(user);
 		return "redirect:/";
 	}
 	
 	@GetMapping("/showFormForUpdate/{id}")
 	public String showFormForUpdate(@PathVariable ( value = "id") long id, Model model) {
 		
-		User user = userService.getUserById(id);
+		Usuario user = userService.getUserById(id);
 		
 		model.addAttribute("user", user);
 		return "update_user";
@@ -64,8 +64,8 @@ public class UserController {
 			Model model) {
 		int pageSize = 5;
 		
-		Page<User> page = userService.findPaginated(pageNo, pageSize, sortField, sortDir);
-		List<User> listUsers = page.getContent();
+		Page<Usuario> page = userService.findPaginated(pageNo, pageSize, sortField, sortDir);
+		List<Usuario> listUsers = page.getContent();
 		
 		model.addAttribute("currentPage", pageNo);
 		model.addAttribute("totalPages", page.getTotalPages());

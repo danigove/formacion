@@ -1,32 +1,24 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="utf-8">
-  <title>Login</title>
-  <style>
-    body { font-family:sans-serif; background:#f7f7f7; display:flex; justify-content:center; align-items:center; height:100vh; }
-    form { background:white; padding:20px; border-radius:8px; width:300px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
-    input { width:100%; margin:6px 0; padding:8px; }
-    button { width:100%; padding:10px; background:#007bff; color:white; border:none; border-radius:6px; }
-    .msg { color:red; font-size:0.9em; }
-  </style>
+    <title>Login</title>
 </head>
 <body>
-  <form action="login" method="post">
-    <h2>Iniciar sesión</h2>
-    <div class="msg" id="msg"></div>
-    <label>Usuario:</label>
-    <input type="text" name="username" required>
-    <label>Contraseña:</label>
-    <input type="password" name="password" required>
-    <button type="submit">Entrar</button>
-    <p style="text-align:center;margin-top:10px;">¿No tienes cuenta? <a href="register.html">Registrarte</a></p>
-  </form>
 
-  <script>
-    const params = new URLSearchParams(location.search);
-    if (params.get("error")) document.getElementById("msg").textContent = "Usuario o contraseña incorrectos.";
-    if (params.get("msg") === "registered") document.getElementById("msg").style.color = "green", document.getElementById("msg").textContent = "Registro exitoso. Puedes iniciar sesión.";
-  </script>
-</body>
-</html>
+<h2>Iniciar sesión</h2>
+
+<form th:action="@{/login}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+    <div>
+        <label>Usuario</label>
+        <input type="text" name="username"/>
+    </div>
+
+    <div>
+        <label>Contraseña</label>
+        <input type="password" name="password"/>
+    </div>
+
+    <button type="submit">Entrar</button>
+</form>

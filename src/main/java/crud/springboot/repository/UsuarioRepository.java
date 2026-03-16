@@ -3,9 +3,10 @@ package crud.springboot.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import crud.springboot.model.User;
+import crud.springboot.model.Usuario;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long>{
+public interface UsuarioRepository extends JpaRepository<Usuario, Long>{
+    Usuario findByUsername(String username);
 
 }
